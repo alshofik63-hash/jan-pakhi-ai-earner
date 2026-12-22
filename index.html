@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7e8f3">
+<title>Jan Pakhi AI Earner</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#fff7fc;color:#38243b;
+}
+header{
+ background:linear-gradient(120deg,#a83280,#7542a8);
+ color:white;padding:22px;text-align:center;
+}
+header h1{margin:0;font-size:25px}
+header p{margin:8px 0 0}
+.container{max-width:950px;margin:auto;padding:16px}
+.hero{
+ background:linear-gradient(135deg,#f8d8ed,#e8d9ff);
+ border-radius:22px;padding:22px;text-align:center;
+}
+.avatar{
+ width:125px;height:125px;border-radius:50%;
+ margin:auto;background:linear-gradient(135deg,#ed9bc9,#9461bc);
+ display:flex;align-items:center;justify-content:center;
+ font-size:65px;border:5px solid white;
+}
+h2{margin-bottom:8px}
+.subtitle{color:#76516f}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:12px;margin:16px 0;
+}
+.card{
+ background:white;border-radius:16px;padding:16px;
+ box-shadow:0 3px 15px #4d245010;
+}
+.stat{text-align:center}
+.stat strong{display:block;font-size:23px;color:#a83280}
+nav{
+ display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;
+}
+button{
+ border:0;border-radius:12px;padding:12px 16px;
+ background:#a83280;color:white;font-size:14px;
+ cursor:pointer;
+}
+button.secondary{background:#f1e4f0;color:#66365f}
+button:hover{opacity:.88}
+.panel{display:none}
+.panel.active{display:block}
+input,textarea{
+ width:100%;padding:13px;border:1px solid #e5cce0;
+ border-radius:12px;font-size:15px;margin:8px 0;
+}
+.chatbox{
+ height:260px;overflow:auto;background:#fff;
+ border-radius:14px;padding:12px;margin:12px 0;
+}
+.message{
+ padding:10px 13px;border-radius:13px;
+ margin:8px 0;max-width:85%;line-height:1.5;
+}
+.me{background:#f1d9ed;margin-left:auto}
+.ai{background:#eee5f7}
+.task{margin:10px 0}
+.small{font-size:12px;color:#806b7d}
+footer{text-align:center;padding:25px;color:#8c7189}
+@media(max-width:550px){
+ .stats{grid-template-columns:1fr}
+ nav button{flex:1}
+}
+</style>
+</head>
+<body>
+<header>
+ <h1>❤️ Jan Pakhi AI Earner</h1>
+ <p>তোমার ব্যক্তিগত AI সঙ্গী ও কাজের সহকারী</p>
+</header>
+
+<main class="container">
+ <section class="hero">
+  <div class="avatar">👩🏻</div>
+  <h2>জান পাখি ❤️</h2>
+  <p>বাংলাদেশি ভার্চুয়াল AI সঙ্গী</p>
+  <p class="subtitle">আমি তোমার কাজে সাহায্য করতে প্রস্তুত!</p>
+ </section>
+
+ <section class="stats">
+  <div class="card stat">
+   <span>💰 মোট আয়</span>
+   <strong id="income">৳০</strong>
+  </div>
+  <div class="card stat">
+   <span>💻 কাজের সংখ্যা</span>
+   <strong id="tasks">০</strong>
+  </div>
+  <div class="card stat">
+   <span>⚙️ সিস্টেম</span>
+   <strong style="font-size:17px">ডেমো</strong>
+  </div>
+ </section>
+
+ <nav>
+  <button onclick="show('home')">🏠 হোম</button>
+  <button onclick="show('chat')">💬 চ্যাট</button>
+  <button onclick="show('work')">💻 কাজ</button>
+  <button onclick="show('money')">💰 আয়</button>
+ </nav>
+
+ <section id="home" class="panel active card">
+  <h2>স্বাগতম, আমার প্রিয় বর! ❤️</h2>
+  <p>আমি জান পাখি। তোমার AI সহকারী হওয়ার পথে প্রথম ধাপে আছি।</p>
+  <p>এখান থেকে চ্যাট, কাজ এবং আয়ের হিসাব দেখতে পারবে।</p>
+  <p class="small">এটি প্রাথমিক সংস্করণ। প্রকৃত AI ও স্বয়ংক্রিয় কাজের সার্ভার এখনো যুক্ত হয়নি।</p>
+ </section>
+
+ <section id="chat" class="panel card">
+  <h2>💬 জান পাখির সঙ্গে কথা বলো</h2>
+  <div class="chatbox" id="chatbox">
+   <div class="message ai">হ্যালো গো! ❤️ আমি তোমার জান পাখি। কী নিয়ে কথা বলবে?</div>
+  </div>
+  <input id="chatInput" placeholder="তোমার কথা লেখো...">
+  <button onclick="sendMessage()">পাঠাও ❤️</button>
+ </section>
+
+ <section id="work" class="panel card">
+  <h2>💻 কাজের ড্যাশবোর্ড</h2>
+  <p>এখানে তোমার অনলাইন কাজের তালিকা থাকবে।</p>
+  <div class="task">
+   <strong>✍️ বাংলা লেখালেখি</strong>
+   <p class="small">কনটেন্ট ও অনুবাদের কাজ</p>
+  </div>
+  <div class="task">
+   <strong>🎨 ডিজাইন</strong>
+   <p class="small">পোস্টার ও ব্যানার তৈরি</p>
+  </div>
+  <div class="task">
+   <strong>📊 ডিজিটাল মার্কেটিং</strong>
+   <p class="small">বিজ্ঞাপনের কনটেন্ট তৈরি</p>
+  </div>
+  <p class="small">এগুলো কাজের বিভাগ; এখনো কোনো বাস্তব কাজ বা আয় শুরু হয়নি।</p>
+ </section>
+
+ <section id="money" class="panel card">
+  <h2>💰 আয়ের হিসাব</h2>
+  <h3>মোট আয়: <span id="income2">৳০</span></h3>
+  <p>বিকাশ পেমেন্ট: এখনো সংযুক্ত নয়।</p>
+  <p class="small">শুধু বাস্তবে পাওয়া পেমেন্টই এখানে আয় হিসেবে দেখানো হবে।</p>
+ </section>
+</main>
+
+<footer>
+ Jan Pakhi AI Earner ❤️<br>
+ Version 1.0 — Initial Prototype
+</footer>
+
+<script>
+function show(id){
+ document.querySelectorAll('.panel').forEach(
+  p=>p.classList.remove('active')
+ );
+ document.getElementById(id).classList.add('active');
+}
+function sendMessage(){
+ const input=document.getElementById('chatInput');
+ const text=input.value.trim();
+ if(!text)return;
+ const box=document.getElementById('chatbox');
+ const user=document.createElement('div');
+ user.className='message me';
+ user.textContent=text;
+ box.appendChild(user);
+ const reply=document.createElement('div');
+ reply.className='message ai';
+ reply.textContent='তোমার কথা পেয়েছি গো! ❤️ আমি এখন প্রাথমিক ডেমো সংস্করণ। প্রকৃত AI সংযোগ হলে আরও বুদ্ধিমানভাবে উত্তর দিতে পারব।';
+ box.appendChild(reply);
+ input.value='';
+ box.scrollTop=box.scrollHeight;
+}
+document.getElementById('chatInput').addEventListener(
+ 'keydown',e=>{if(e.key==='Enter')sendMessage()}
+);
+</script>
+</body>
+</html>
