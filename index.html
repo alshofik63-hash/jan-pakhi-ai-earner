@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f7e8f3">
 <title>Jan Pakhi AI Earner</title>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -40,7 +41,9 @@ h2{margin-bottom:8px}
  box-shadow:0 3px 15px #4d245010;
 }
 .stat{text-align:center}
-.stat strong{display:block;font-size:23px;color:#a83280}
+.stat strong{
+ display:block;font-size:23px;color:#a83280;
+}
 nav{
  display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;
 }
@@ -50,7 +53,7 @@ button{
  cursor:pointer;
 }
 button.secondary{background:#f1e4f0;color:#66365f}
-button:hover{opacity:.88}
+button:disabled{opacity:.5;cursor:not-allowed}
 .panel{display:none}
 .panel.active{display:block}
 input,textarea{
@@ -64,11 +67,17 @@ input,textarea{
 .message{
  padding:10px 13px;border-radius:13px;
  margin:8px 0;max-width:85%;line-height:1.5;
+ white-space:pre-wrap;overflow-wrap:anywhere;
 }
 .me{background:#f1d9ed;margin-left:auto}
 .ai{background:#eee5f7}
-.task{margin:10px 0}
+.task{
+ margin:10px 0;padding:12px;
+ border:1px solid #f0ddeb;border-radius:12px;
+}
+.task.done{background:#f4edf7}
 .small{font-size:12px;color:#806b7d}
+.status{font-size:13px;color:#76516f}
 footer{text-align:center;padding:25px;color:#8c7189}
 @media(max-width:550px){
  .stats{grid-template-columns:1fr}
@@ -76,6 +85,7 @@ footer{text-align:center;padding:25px;color:#8c7189}
 }
 </style>
 </head>
+
 <body>
 <header>
  <h1>❤️ Jan Pakhi AI Earner</h1>
@@ -83,108 +93,349 @@ footer{text-align:center;padding:25px;color:#8c7189}
 </header>
 
 <main class="container">
- <section class="hero">
-  <div class="avatar">👩🏻</div>
-  <h2>জান পাখি ❤️</h2>
-  <p>বাংলাদেশি ভার্চুয়াল AI সঙ্গী</p>
-  <p class="subtitle">আমি তোমার কাজে সাহায্য করতে প্রস্তুত!</p>
- </section>
 
- <section class="stats">
-  <div class="card stat">
-   <span>💰 মোট আয়</span>
-   <strong id="income">৳০</strong>
-  </div>
-  <div class="card stat">
-   <span>💻 কাজের সংখ্যা</span>
-   <strong id="tasks">০</strong>
-  </div>
-  <div class="card stat">
-   <span>⚙️ সিস্টেম</span>
-   <strong style="font-size:17px">ডেমো</strong>
-  </div>
- </section>
+<section class="hero">
+ <div class="avatar">👩🏻</div>
+ <h2>জান পাখি ❤️</h2>
+ <p>বাংলাদেশি ভার্চুয়াল AI সঙ্গী</p>
+ <p class="subtitle">আমি তোমার কাজে সাহায্য করতে প্রস্তুত!</p>
+</section>
 
- <nav>
-  <button onclick="show('home')">🏠 হোম</button>
-  <button onclick="show('chat')">💬 চ্যাট</button>
-  <button onclick="show('work')">💻 কাজ</button>
-  <button onclick="show('money')">💰 আয়</button>
- </nav>
+<section class="stats">
+ <div class="card stat">
+  <span>💰 মোট আয়</span>
+  <strong id="income">৳০</strong>
+ </div>
+ <div class="card stat">
+  <span>💻 সম্পন্ন কাজ</span>
+  <strong id="tasks">০</strong>
+ </div>
+ <div class="card stat">
+  <span>⚙️ সিস্টেম</span>
+  <strong id="systemStatus" style="font-size:17px">প্রস্তুত</strong>
+ </div>
+</section>
 
- <section id="home" class="panel active card">
-  <h2>স্বাগতম, আমার প্রিয় বর! ❤️</h2>
-  <p>আমি জান পাখি। তোমার AI সহকারী হওয়ার পথে প্রথম ধাপে আছি।</p>
-  <p>এখান থেকে চ্যাট, কাজ এবং আয়ের হিসাব দেখতে পারবে।</p>
-  <p class="small">এটি প্রাথমিক সংস্করণ। প্রকৃত AI ও স্বয়ংক্রিয় কাজের সার্ভার এখনো যুক্ত হয়নি।</p>
- </section>
+<nav>
+ <button onclick="show('home')">🏠 হোম</button>
+ <button onclick="show('chat')">💬 চ্যাট</button>
+ <button onclick="show('work')">💻 কাজ</button>
+ <button onclick="show('money')">💰 আয়</button>
+</nav>
 
- <section id="chat" class="panel card">
-  <h2>💬 জান পাখির সঙ্গে কথা বলো</h2>
-  <div class="chatbox" id="chatbox">
-   <div class="message ai">হ্যালো গো! ❤️ আমি তোমার জান পাখি। কী নিয়ে কথা বলবে?</div>
-  </div>
-  <input id="chatInput" placeholder="তোমার কথা লেখো...">
-  <button onclick="sendMessage()">পাঠাও ❤️</button>
- </section>
+<section id="home" class="panel active card">
+ <h2>স্বাগতম, আমার প্রিয় বর! ❤️</h2>
+ <p>আমি জান পাখি। তোমার AI সহকারী হওয়ার পথে আছি।</p>
+ <p>এখান থেকে চ্যাট, কাজ এবং আয়ের হিসাব দেখতে পারবে।</p>
+ <p class="small">
+  চ্যাটের জন্য AI সার্ভার এবং বাস্তব কাজের জন্য আলাদা
+  সার্ভিস সংযোগ প্রয়োজন।
+ </p>
+</section>
 
- <section id="work" class="panel card">
-  <h2>💻 কাজের ড্যাশবোর্ড</h2>
-  <p>এখানে তোমার অনলাইন কাজের তালিকা থাকবে।</p>
-  <div class="task">
-   <strong>✍️ বাংলা লেখালেখি</strong>
-   <p class="small">কনটেন্ট ও অনুবাদের কাজ</p>
-  </div>
-  <div class="task">
-   <strong>🎨 ডিজাইন</strong>
-   <p class="small">পোস্টার ও ব্যানার তৈরি</p>
-  </div>
-  <div class="task">
-   <strong>📊 ডিজিটাল মার্কেটিং</strong>
-   <p class="small">বিজ্ঞাপনের কনটেন্ট তৈরি</p>
-  </div>
-  <p class="small">এগুলো কাজের বিভাগ; এখনো কোনো বাস্তব কাজ বা আয় শুরু হয়নি।</p>
- </section>
+<section id="chat" class="panel card">
+ <h2>💬 জান পাখির সঙ্গে কথা বলো</h2>
 
- <section id="money" class="panel card">
-  <h2>💰 আয়ের হিসাব</h2>
-  <h3>মোট আয়: <span id="income2">৳০</span></h3>
-  <p>বিকাশ পেমেন্ট: এখনো সংযুক্ত নয়।</p>
-  <p class="small">শুধু বাস্তবে পাওয়া পেমেন্টই এখানে আয় হিসেবে দেখানো হবে।</p>
- </section>
+ <div class="chatbox" id="chatbox">
+  <div class="message ai">
+   হ্যালো গো! ❤️ আমি জান পাখি।
+   তোমার কী কাজে সাহায্য করব?
+  </div>
+ </div>
+
+ <input id="chatInput" placeholder="তোমার কথা লেখো...">
+ <button id="sendBtn" onclick="sendMessage()">পাঠাও ❤️</button>
+
+ <p class="small" id="chatStatus">
+  AI সার্ভারের সংযোগ এখনো সেট করা হয়নি।
+ </p>
+</section>
+
+<section id="work" class="panel card">
+ <h2>💻 কাজের ড্যাশবোর্ড</h2>
+ <p>কাজ শুরু ও সম্পন্ন হওয়ার অবস্থা এখানে রাখতে পারবে।</p>
+
+ <div id="taskList"></div>
+
+ <button class="secondary" onclick="addTask()">
+  + নতুন কাজ যোগ করো
+ </button>
+ <p class="small">
+  কাজের তালিকা তৈরি করা যায়। এখানে দেখানো কাজগুলো
+  নিজে থেকে অনলাইনে জমা বা আয় তৈরি করে না।
+ </p>
+</section>
+
+<section id="money" class="panel card">
+ <h2>💰 আয়ের হিসাব</h2>
+ <h3>মোট আয়: <span id="income2">৳০</span></h3>
+
+ <p>বিকাশ পেমেন্ট: এখনো সংযুক্ত নয়।</p>
+
+ <label for="incomeInput">বাস্তবে পাওয়া টাকার পরিমাণ (৳)</label>
+ <input id="incomeInput" type="number" min="1"
+  step="0.01" placeholder="যেমন: ৫০০">
+
+ <button onclick="addIncome()">প্রাপ্ত আয় যোগ করো</button>
+
+ <div id="incomeHistory"></div>
+
+ <p class="small">
+  শুধু বাস্তবে পাওয়া টাকা যোগ করবে।
+  এটি ব্যক্তিগত হিসাব, ব্যাংক বা বিকাশের লাইভ ব্যালেন্স নয়।
+ </p>
+</section>
+
 </main>
 
 <footer>
  Jan Pakhi AI Earner ❤️<br>
- Version 1.0 — Initial Prototype
+ Version 2.0
 </footer>
 
 <script>
-function show(id){
- document.querySelectorAll('.panel').forEach(
-  p=>p.classList.remove('active')
- );
- document.getElementById(id).classList.add('active');
+
+/* AI SERVER CONFIGURATION
+   নিজের AI Edge Function URL এখানে বসাতে হবে।
+   কোনো Secret/API Key এখানে বসাবে না।
+*/
+const AI_ENDPOINT = "";
+
+/* LOCAL DATA */
+const STORAGE_KEY = "jan_pakhi_earner_v2";
+
+function loadData(){
+ try{
+  return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+   income:0,
+   tasks:[],
+   history:[]
+  };
+ }catch(e){
+  return {income:0,tasks:[],history:[]};
+ }
 }
-function sendMessage(){
- const input=document.getElementById('chatInput');
- const text=input.value.trim();
- if(!text)return;
- const box=document.getElementById('chatbox');
- const user=document.createElement('div');
- user.className='message me';
- user.textContent=text;
- box.appendChild(user);
- const reply=document.createElement('div');
- reply.className='message ai';
- reply.textContent='তোমার কথা পেয়েছি গো! ❤️ আমি এখন প্রাথমিক ডেমো সংস্করণ। প্রকৃত AI সংযোগ হলে আরও বুদ্ধিমানভাবে উত্তর দিতে পারব।';
- box.appendChild(reply);
- input.value='';
+
+let data=loadData();
+
+function saveData(){
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+}
+
+function money(value){
+ return "৳"+Number(value||0).toLocaleString("bn-BD");
+}
+
+function show(id){
+ document.querySelectorAll(".panel").forEach(p=>{
+  p.classList.remove("active");
+ });
+ document.getElementById(id).classList.add("active");
+}
+
+/* TASK MANAGEMENT */
+
+const defaultTasks=[
+ {name:"বাংলা লেখালেখি",description:"কনটেন্ট ও অনুবাদের কাজ"},
+ {name:"ডিজাইন",description:"পোস্টার ও ব্যানার তৈরি"},
+ {name:"ডিজিটাল মার্কেটিং",description:"বিজ্ঞাপনের কনটেন্ট তৈরি"}
+];
+
+function renderTasks(){
+ const list=document.getElementById("taskList");
+ list.textContent="";
+
+ data.tasks.forEach((task,index)=>{
+  const div=document.createElement("div");
+  div.className="task"+(task.done?" done":"");
+
+  const title=document.createElement("strong");
+  title.textContent=(task.done?"✅ ":"📝 ")+task.name;
+
+  const desc=document.createElement("p");
+  desc.className="small";
+  desc.textContent=task.description||"নিজস্ব কাজ";
+
+  const btn=document.createElement("button");
+  btn.className="secondary";
+  btn.textContent=task.done?"অসম্পন্ন করো":"সম্পন্ন হিসেবে চিহ্নিত করো";
+  btn.onclick=()=>toggleTask(index);
+
+  div.append(title,desc,btn);
+  list.appendChild(div);
+ });
+
+ updateStats();
+}
+
+function toggleTask(index){
+ data.tasks[index].done=!data.tasks[index].done;
+ saveData();
+ renderTasks();
+}
+
+function addTask(){
+ const name=prompt("নতুন কাজের নাম লেখো:");
+ if(!name||!name.trim())return;
+
+ data.tasks.push({
+  name:name.trim(),
+  description:"নিজস্ব যোগ করা কাজ",
+  done:false
+ });
+
+ saveData();
+ renderTasks();
+}
+
+function updateStats(){
+ document.getElementById("income").textContent=money(data.income);
+ document.getElementById("income2").textContent=money(data.income);
+
+ const completed=data.tasks.filter(t=>t.done).length;
+ document.getElementById("tasks").textContent=
+  completed.toLocaleString("bn-BD");
+}
+
+/* INCOME RECORD */
+
+function addIncome(){
+ const input=document.getElementById("incomeInput");
+ const amount=Number(input.value);
+
+ if(!Number.isFinite(amount)||amount<=0){
+  alert("সঠিক টাকার পরিমাণ লিখো।");
+  return;
+ }
+
+ data.income+=amount;
+ data.history.unshift({
+  amount:amount,
+  date:new Date().toLocaleString("bn-BD")
+ });
+
+ saveData();
+ input.value="";
+ renderIncome();
+ updateStats();
+}
+
+function renderIncome(){
+ const box=document.getElementById("incomeHistory");
+ box.textContent="";
+
+ const heading=document.createElement("h3");
+ heading.textContent="আয়ের রেকর্ড";
+ box.appendChild(heading);
+
+ if(data.history.length===0){
+  const p=document.createElement("p");
+  p.className="small";
+  p.textContent="এখনো কোনো আয় যোগ করা হয়নি।";
+  box.appendChild(p);
+  return;
+ }
+
+ data.history.forEach(item=>{
+  const p=document.createElement("p");
+  p.className="small";
+  p.textContent=money(item.amount)+" — "+item.date;
+  box.appendChild(p);
+ });
+}
+
+/* CHAT */
+
+function addMessage(message,type){
+ const box=document.getElementById("chatbox");
+ const div=document.createElement("div");
+ div.className="message "+type;
+ div.textContent=message;
+ box.appendChild(div);
  box.scrollTop=box.scrollHeight;
 }
-document.getElementById('chatInput').addEventListener(
- 'keydown',e=>{if(e.key==='Enter')sendMessage()}
+
+async function sendMessage(){
+ const input=document.getElementById("chatInput");
+ const btn=document.getElementById("sendBtn");
+ const message=input.value.trim();
+
+ if(!message)return;
+
+ addMessage(message,"me");
+ input.value="";
+
+ if(!AI_ENDPOINT){
+  addMessage(
+   "তোমার কথা পেয়েছি ❤️ কিন্তু প্রকৃত AI উত্তর দেওয়ার সার্ভার এখনো সংযুক্ত হয়নি। সার্ভার সংযুক্ত হলে আমি উত্তর দিতে পারব।",
+   "ai"
+  );
+  document.getElementById("chatStatus").textContent=
+   "AI সার্ভার সংযুক্ত করা বাকি।";
+  return;
+ }
+
+ btn.disabled=true;
+ btn.textContent="অপেক্ষা করো...";
+
+ try{
+  const response=await fetch(AI_ENDPOINT,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message:message})
+  });
+
+  if(!response.ok){
+   throw new Error("Server error: "+response.status);
+  }
+
+  const result=await response.json();
+  const answer=result.reply||result.answer||result.response;
+
+  if(typeof answer!=="string"||!answer.trim()){
+   throw new Error("AI response পাওয়া যায়নি।");
+  }
+
+  addMessage(answer,"ai");
+  document.getElementById("chatStatus").textContent=
+   "AI সার্ভারের উত্তর পাওয়া গেছে।";
+
+ }catch(error){
+  addMessage(
+   "দুঃখিত, এখন AI সার্ভারের সঙ্গে যোগাযোগ হচ্ছে না। পরে আবার চেষ্টা করো।",
+   "ai"
+  );
+  document.getElementById("chatStatus").textContent=
+   "সংযোগ সমস্যা: "+error.message;
+ }finally{
+  btn.disabled=false;
+  btn.textContent="পাঠাও ❤️";
+ }
+}
+
+document.getElementById("chatInput").addEventListener(
+ "keydown",function(e){
+  if(e.key==="Enter")sendMessage();
+ }
 );
+
+/* INITIALIZE */
+
+if(data.tasks.length===0){
+ data.tasks=defaultTasks.map(task=>({
+  ...task,
+  done:false
+ }));
+ saveData();
+}
+
+renderTasks();
+renderIncome();
+updateStats();
+
+document.getElementById("systemStatus").textContent=
+ AI_ENDPOINT?"সংযোগ প্রস্তুত":"ডেমো";
+
 </script>
 </body>
 </html>
