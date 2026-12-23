@@ -1,441 +1,95 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f7e8f3">
-<title>Jan Pakhi AI Earner</title>
-
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#8d347e"><title>Jan Pakhi AI Earner</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;font-family:Arial,sans-serif;
- background:#fff7fc;color:#38243b;
-}
-header{
- background:linear-gradient(120deg,#a83280,#7542a8);
- color:white;padding:22px;text-align:center;
-}
-header h1{margin:0;font-size:25px}
-header p{margin:8px 0 0}
-.container{max-width:950px;margin:auto;padding:16px}
-.hero{
- background:linear-gradient(135deg,#f8d8ed,#e8d9ff);
- border-radius:22px;padding:22px;text-align:center;
-}
-.avatar{
- width:125px;height:125px;border-radius:50%;
- margin:auto;background:linear-gradient(135deg,#ed9bc9,#9461bc);
- display:flex;align-items:center;justify-content:center;
- font-size:65px;border:5px solid white;
-}
-h2{margin-bottom:8px}
-.subtitle{color:#76516f}
-.stats{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:12px;margin:16px 0;
-}
-.card{
- background:white;border-radius:16px;padding:16px;
- box-shadow:0 3px 15px #4d245010;
-}
-.stat{text-align:center}
-.stat strong{
- display:block;font-size:23px;color:#a83280;
-}
-nav{
- display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;
-}
-button{
- border:0;border-radius:12px;padding:12px 16px;
- background:#a83280;color:white;font-size:14px;
- cursor:pointer;
-}
-button.secondary{background:#f1e4f0;color:#66365f}
-button:disabled{opacity:.5;cursor:not-allowed}
-.panel{display:none}
-.panel.active{display:block}
-input,textarea{
- width:100%;padding:13px;border:1px solid #e5cce0;
- border-radius:12px;font-size:15px;margin:8px 0;
-}
-.chatbox{
- height:260px;overflow:auto;background:#fff;
- border-radius:14px;padding:12px;margin:12px 0;
-}
-.message{
- padding:10px 13px;border-radius:13px;
- margin:8px 0;max-width:85%;line-height:1.5;
- white-space:pre-wrap;overflow-wrap:anywhere;
-}
-.me{background:#f1d9ed;margin-left:auto}
-.ai{background:#eee5f7}
-.task{
- margin:10px 0;padding:12px;
- border:1px solid #f0ddeb;border-radius:12px;
-}
-.task.done{background:#f4edf7}
-.small{font-size:12px;color:#806b7d}
-.status{font-size:13px;color:#76516f}
-footer{text-align:center;padding:25px;color:#8c7189}
-@media(max-width:550px){
- .stats{grid-template-columns:1fr}
- nav button{flex:1}
-}
-</style>
-</head>
-
+:root{--pink:#a83280;--purple:#7542a8;--ink:#38243b;--muted:#806b7d;--bg:#fff7fc}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,var(--pink),var(--purple));color:white;padding:20px;text-align:center}
+header h1{margin:0;font-size:24px}header p{margin:6px 0 0}
+main{max-width:1000px;margin:auto;padding:14px}.hero,.card{background:#fff;border-radius:18px;padding:17px;box-shadow:0 3px 16px #4d245010;margin:12px 0}
+.hero{text-align:center;background:linear-gradient(135deg,#f8d8ed,#e8d9ff)}.avatar{font-size:55px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{text-align:center}.stat b{display:block;font-size:22px;color:var(--pink)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}button{border:0;border-radius:11px;padding:11px 14px;background:var(--pink);color:white;font-weight:600;cursor:pointer}
+button.alt{background:#f1e4f0;color:#66365f}button:disabled{opacity:.55}input,textarea,select{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #e5cce0;border-radius:10px;font:inherit;background:white}
+textarea{min-height:90px}.panel{display:none}.panel.active{display:block}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}
+.item{border:1px solid #f0ddeb;border-radius:12px;padding:12px;margin:9px 0}.muted,.small{color:var(--muted);font-size:13px}.chatbox{height:260px;overflow:auto;background:#fff;border:1px solid #f0ddeb;border-radius:12px;padding:10px;margin:10px 0}
+.msg{padding:9px 12px;border-radius:12px;margin:7px 0;white-space:pre-wrap;overflow-wrap:anywhere;max-width:88%}.me{background:#f1d9ed;margin-left:auto}.ai{background:#eee5f7}
+.hidden{display:none!important}.tag{font-size:12px;padding:3px 8px;border-radius:20px;background:#f1e4f0}.danger{background:#a83d4a}.ok{background:#277a55}
+hr{border:0;border-top:1px solid #f0ddeb;margin:15px 0}
+@media(max-width:600px){.grid{grid-template-columns:1fr}nav button{flex:1}}
+</style></head>
 <body>
-<header>
- <h1>❤️ Jan Pakhi AI Earner</h1>
- <p>তোমার ব্যক্তিগত AI সঙ্গী ও কাজের সহকারী</p>
-</header>
-
-<main class="container">
-
-<section class="hero">
- <div class="avatar">👩🏻</div>
- <h2>জান পাখি ❤️</h2>
- <p>বাংলাদেশি ভার্চুয়াল AI সঙ্গী</p>
- <p class="subtitle">আমি তোমার কাজে সাহায্য করতে প্রস্তুত!</p>
+<header><h1>❤️ Jan Pakhi AI Earner</h1><p>তোমার ব্যক্তিগত AI সঙ্গী ও কাজের সহকারী</p></header>
+<main>
+<section class="hero"><div class="avatar">👩🏻</div><h2>জান পাখি ❤️</h2><p>AI সহকারী ও কাজের ড্যাশবোর্ড</p><p id="connection" class="small">সংযোগ পরীক্ষা হচ্ছে…</p></section>
+<section id="auth" class="card">
+<h2>অ্যাকাউন্ট</h2><p class="small">নতুন অ্যাকাউন্ট খুলুন অথবা লগইন করুন।</p>
+<label>নাম (নতুন রেজিস্ট্রেশনে)</label><input id="displayName" placeholder="তোমার নাম">
+<label>ইমেইল</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com">
+<label>পাসওয়ার্ড</label><input id="password" type="password" autocomplete="current-password" placeholder="কমপক্ষে ৬ অক্ষর">
+<div class="row"><button onclick="signUp()">রেজিস্ট্রেশন</button><button class="alt" onclick="signIn()">লগইন</button></div>
+<p id="authStatus" class="small"></p>
 </section>
-
-<section class="stats">
- <div class="card stat">
-  <span>💰 মোট আয়</span>
-  <strong id="income">৳০</strong>
- </div>
- <div class="card stat">
-  <span>💻 সম্পন্ন কাজ</span>
-  <strong id="tasks">০</strong>
- </div>
- <div class="card stat">
-  <span>⚙️ সিস্টেম</span>
-  <strong id="systemStatus" style="font-size:17px">প্রস্তুত</strong>
- </div>
+<section id="app" class="hidden">
+<div class="card"><div class="row"><div><b id="welcome">স্বাগতম</b><div id="roleLabel" class="small"></div></div><button class="alt" onclick="signOut()">লগআউট</button></div></div>
+<section class="grid">
+<div class="card stat">💰 অনুমোদিত আয়<b id="totalIncome">৳০</b></div>
+<div class="card stat">📝 জমা কাজ<b id="submissionCount">০</b></div>
+<div class="card stat">💳 উত্তোলন<b id="withdrawCount">০</b></div>
 </section>
-
 <nav>
- <button onclick="show('home')">🏠 হোম</button>
- <button onclick="show('chat')">💬 চ্যাট</button>
- <button onclick="show('work')">💻 কাজ</button>
- <button onclick="show('money')">💰 আয়</button>
+<button onclick="showPanel('home')">🏠 হোম</button><button onclick="showPanel('chat')">💬 AI চ্যাট</button>
+<button onclick="showPanel('tasks')">💻 কাজ</button><button onclick="showPanel('wallet')">💰 আয়/উত্তোলন</button>
+<button id="adminNav" class="hidden" onclick="showPanel('admin')">🛡️ অ্যাডমিন</button>
 </nav>
-
-<section id="home" class="panel active card">
- <h2>স্বাগতম, আমার প্রিয় বর! ❤️</h2>
- <p>আমি জান পাখি। তোমার AI সহকারী হওয়ার পথে আছি।</p>
- <p>এখান থেকে চ্যাট, কাজ এবং আয়ের হিসাব দেখতে পারবে।</p>
- <p class="small">
-  চ্যাটের জন্য AI সার্ভার এবং বাস্তব কাজের জন্য আলাদা
-  সার্ভিস সংযোগ প্রয়োজন।
- </p>
+<section id="home" class="panel active card"><h2>স্বাগতম, জান পাখির জগতে ❤️</h2>
+<p>বাস্তব কাজ সম্পন্ন করে প্রমাণ জমা দিন। অ্যাডমিন যাচাই করে অনুমোদন দিলে আয় হিসাবে যুক্ত হবে।</p>
+<p class="small">কাজ বা আয়ের কোনো নিশ্চয়তা নেই। পেমেন্ট কেবল বাস্তবে যাচাই ও সম্পন্ন হলে দেখানো হবে।</p></section>
+<section id="chat" class="panel card"><h2>💬 জান পাখির সঙ্গে কথা</h2><div id="chatbox" class="chatbox"><div class="msg ai">হ্যালো! ❤️ কীভাবে সাহায্য করতে পারি?</div></div>
+<textarea id="chatInput" placeholder="তোমার কথা লেখো…"></textarea><button id="sendBtn" onclick="sendMessage()">পাঠাও ❤️</button><p id="chatStatus" class="small">লগইন করে জান পাখির সঙ্গে কথা বলো।</p></section>
+<section id="tasks" class="panel card"><h2>💻 উপলভ্য কাজ</h2><div id="taskList">লোড হচ্ছে…</div>
+<h3>কাজ জমা দাও</h3><label>কাজ নির্বাচন</label><select id="submitTask"></select><label>কাজের বিবরণ / প্রমাণের লিংক</label><textarea id="proofText" placeholder="কাজ কীভাবে শেষ করেছো এবং প্রমাণের URL লিখো"></textarea><button onclick="submitTask()">জমা দাও</button><p id="taskStatus" class="small"></p>
+<hr><h3>আমার জমা কাজ</h3><div id="mySubmissions"></div></section>
+<section id="wallet" class="panel card"><h2>💰 আয় ও উত্তোলন</h2><p>অনুমোদিত আয়: <b id="walletBalance">৳০</b></p><div id="incomeList"></div><hr><h3>টাকা উত্তোলনের আবেদন</h3>
+<label>পরিমাণ (৳)</label><input id="withdrawAmount" type="number" min="1" step="0.01" placeholder="যেমন ২০০">
+<label>মাধ্যম</label><select id="withdrawMethod"><option value="bkash">বিকাশ</option><option value="nagad">নগদ</option></select>
+<label>অ্যাকাউন্ট নম্বর</label><input id="withdrawAccount" inputmode="tel" placeholder="01XXXXXXXXX">
+<button onclick="requestWithdrawal()">আবেদন পাঠাও</button><p id="withdrawStatus" class="small"></p><h3>আমার উত্তোলনের আবেদন</h3><div id="withdrawList"></div></section>
+<section id="admin" class="panel card"><h2>🛡️ অ্যাডমিন ড্যাশবোর্ড</h2><p class="small">শুধু সার্ভারে অ্যাডমিন হিসেবে অনুমোদিত অ্যাকাউন্ট এই অংশ ব্যবহার করতে পারবে।</p>
+<h3>জমা কাজ যাচাই</h3><div id="adminSubmissions"></div><hr><h3>নতুন কাজ তৈরি</h3>
+<label>কাজের নাম</label><input id="newTaskName" placeholder="কাজের নাম"><label>বিবরণ</label><textarea id="newTaskDescription"></textarea><label>পুরস্কার (৳)</label><input id="newTaskReward" type="number" min="0" step="0.01"><button onclick="createTask()">কাজ প্রকাশ</button><p id="adminTaskStatus" class="small"></p>
+<hr><h3>উত্তোলনের আবেদন</h3><div id="adminWithdrawals"></div></section>
 </section>
-
-<section id="chat" class="panel card">
- <h2>💬 জান পাখির সঙ্গে কথা বলো</h2>
-
- <div class="chatbox" id="chatbox">
-  <div class="message ai">
-   হ্যালো গো! ❤️ আমি জান পাখি।
-   তোমার কী কাজে সাহায্য করব?
-  </div>
- </div>
-
- <input id="chatInput" placeholder="তোমার কথা লেখো...">
- <button id="sendBtn" onclick="sendMessage()">পাঠাও ❤️</button>
-
- <p class="small" id="chatStatus">
-  AI সার্ভারের সংযোগ এখনো সেট করা হয়নি।
- </p>
-</section>
-
-<section id="work" class="panel card">
- <h2>💻 কাজের ড্যাশবোর্ড</h2>
- <p>কাজ শুরু ও সম্পন্ন হওয়ার অবস্থা এখানে রাখতে পারবে।</p>
-
- <div id="taskList"></div>
-
- <button class="secondary" onclick="addTask()">
-  + নতুন কাজ যোগ করো
- </button>
- <p class="small">
-  কাজের তালিকা তৈরি করা যায়। এখানে দেখানো কাজগুলো
-  নিজে থেকে অনলাইনে জমা বা আয় তৈরি করে না।
- </p>
-</section>
-
-<section id="money" class="panel card">
- <h2>💰 আয়ের হিসাব</h2>
- <h3>মোট আয়: <span id="income2">৳০</span></h3>
-
- <p>বিকাশ পেমেন্ট: এখনো সংযুক্ত নয়।</p>
-
- <label for="incomeInput">বাস্তবে পাওয়া টাকার পরিমাণ (৳)</label>
- <input id="incomeInput" type="number" min="1"
-  step="0.01" placeholder="যেমন: ৫০০">
-
- <button onclick="addIncome()">প্রাপ্ত আয় যোগ করো</button>
-
- <div id="incomeHistory"></div>
-
- <p class="small">
-  শুধু বাস্তবে পাওয়া টাকা যোগ করবে।
-  এটি ব্যক্তিগত হিসাব, ব্যাংক বা বিকাশের লাইভ ব্যালেন্স নয়।
- </p>
-</section>
-
-</main>
-
-<footer>
- Jan Pakhi AI Earner ❤️<br>
- Version 2.0
-</footer>
-
+</main><footer class="small" style="text-align:center;padding:20px">Jan Pakhi AI Earner · Supabase Edition</footer>
 <script>
-
-/* AI SERVER CONFIGURATION
-   নিজের AI Edge Function URL এখানে বসাতে হবে।
-   কোনো Secret/API Key এখানে বসাবে না।
-*/
-const AI_ENDPOINT = "";
-
-/* LOCAL DATA */
-const STORAGE_KEY = "jan_pakhi_earner_v2";
-
-function loadData(){
- try{
-  return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
-   income:0,
-   tasks:[],
-   history:[]
-  };
- }catch(e){
-  return {income:0,tasks:[],history:[]};
- }
-}
-
-let data=loadData();
-
-function saveData(){
- localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
-}
-
-function money(value){
- return "৳"+Number(value||0).toLocaleString("bn-BD");
-}
-
-function show(id){
- document.querySelectorAll(".panel").forEach(p=>{
-  p.classList.remove("active");
- });
- document.getElementById(id).classList.add("active");
-}
-
-/* TASK MANAGEMENT */
-
-const defaultTasks=[
- {name:"বাংলা লেখালেখি",description:"কনটেন্ট ও অনুবাদের কাজ"},
- {name:"ডিজাইন",description:"পোস্টার ও ব্যানার তৈরি"},
- {name:"ডিজিটাল মার্কেটিং",description:"বিজ্ঞাপনের কনটেন্ট তৈরি"}
-];
-
-function renderTasks(){
- const list=document.getElementById("taskList");
- list.textContent="";
-
- data.tasks.forEach((task,index)=>{
-  const div=document.createElement("div");
-  div.className="task"+(task.done?" done":"");
-
-  const title=document.createElement("strong");
-  title.textContent=(task.done?"✅ ":"📝 ")+task.name;
-
-  const desc=document.createElement("p");
-  desc.className="small";
-  desc.textContent=task.description||"নিজস্ব কাজ";
-
-  const btn=document.createElement("button");
-  btn.className="secondary";
-  btn.textContent=task.done?"অসম্পন্ন করো":"সম্পন্ন হিসেবে চিহ্নিত করো";
-  btn.onclick=()=>toggleTask(index);
-
-  div.append(title,desc,btn);
-  list.appendChild(div);
- });
-
- updateStats();
-}
-
-function toggleTask(index){
- data.tasks[index].done=!data.tasks[index].done;
- saveData();
- renderTasks();
-}
-
-function addTask(){
- const name=prompt("নতুন কাজের নাম লেখো:");
- if(!name||!name.trim())return;
-
- data.tasks.push({
-  name:name.trim(),
-  description:"নিজস্ব যোগ করা কাজ",
-  done:false
- });
-
- saveData();
- renderTasks();
-}
-
-function updateStats(){
- document.getElementById("income").textContent=money(data.income);
- document.getElementById("income2").textContent=money(data.income);
-
- const completed=data.tasks.filter(t=>t.done).length;
- document.getElementById("tasks").textContent=
-  completed.toLocaleString("bn-BD");
-}
-
-/* INCOME RECORD */
-
-function addIncome(){
- const input=document.getElementById("incomeInput");
- const amount=Number(input.value);
-
- if(!Number.isFinite(amount)||amount<=0){
-  alert("সঠিক টাকার পরিমাণ লিখো।");
-  return;
- }
-
- data.income+=amount;
- data.history.unshift({
-  amount:amount,
-  date:new Date().toLocaleString("bn-BD")
- });
-
- saveData();
- input.value="";
- renderIncome();
- updateStats();
-}
-
-function renderIncome(){
- const box=document.getElementById("incomeHistory");
- box.textContent="";
-
- const heading=document.createElement("h3");
- heading.textContent="আয়ের রেকর্ড";
- box.appendChild(heading);
-
- if(data.history.length===0){
-  const p=document.createElement("p");
-  p.className="small";
-  p.textContent="এখনো কোনো আয় যোগ করা হয়নি।";
-  box.appendChild(p);
-  return;
- }
-
- data.history.forEach(item=>{
-  const p=document.createElement("p");
-  p.className="small";
-  p.textContent=money(item.amount)+" — "+item.date;
-  box.appendChild(p);
- });
-}
-
-/* CHAT */
-
-function addMessage(message,type){
- const box=document.getElementById("chatbox");
- const div=document.createElement("div");
- div.className="message "+type;
- div.textContent=message;
- box.appendChild(div);
- box.scrollTop=box.scrollHeight;
-}
-
-async function sendMessage(){
- const input=document.getElementById("chatInput");
- const btn=document.getElementById("sendBtn");
- const message=input.value.trim();
-
- if(!message)return;
-
- addMessage(message,"me");
- input.value="";
-
- if(!AI_ENDPOINT){
-  addMessage(
-   "তোমার কথা পেয়েছি ❤️ কিন্তু প্রকৃত AI উত্তর দেওয়ার সার্ভার এখনো সংযুক্ত হয়নি। সার্ভার সংযুক্ত হলে আমি উত্তর দিতে পারব।",
-   "ai"
-  );
-  document.getElementById("chatStatus").textContent=
-   "AI সার্ভার সংযুক্ত করা বাকি।";
-  return;
- }
-
- btn.disabled=true;
- btn.textContent="অপেক্ষা করো...";
-
- try{
-  const response=await fetch(AI_ENDPOINT,{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({message:message})
-  });
-
-  if(!response.ok){
-   throw new Error("Server error: "+response.status);
-  }
-
-  const result=await response.json();
-  const answer=result.reply||result.answer||result.response;
-
-  if(typeof answer!=="string"||!answer.trim()){
-   throw new Error("AI response পাওয়া যায়নি।");
-  }
-
-  addMessage(answer,"ai");
-  document.getElementById("chatStatus").textContent=
-   "AI সার্ভারের উত্তর পাওয়া গেছে।";
-
- }catch(error){
-  addMessage(
-   "দুঃখিত, এখন AI সার্ভারের সঙ্গে যোগাযোগ হচ্ছে না। পরে আবার চেষ্টা করো।",
-   "ai"
-  );
-  document.getElementById("chatStatus").textContent=
-   "সংযোগ সমস্যা: "+error.message;
- }finally{
-  btn.disabled=false;
-  btn.textContent="পাঠাও ❤️";
- }
-}
-
-document.getElementById("chatInput").addEventListener(
- "keydown",function(e){
-  if(e.key==="Enter")sendMessage();
- }
-);
-
-/* INITIALIZE */
-
-if(data.tasks.length===0){
- data.tasks=defaultTasks.map(task=>({
-  ...task,
-  done:false
- }));
- saveData();
-}
-
-renderTasks();
-renderIncome();
-updateStats();
-
-document.getElementById("systemStatus").textContent=
- AI_ENDPOINT?"সংযোগ প্রস্তুত":"ডেমো";
-
-</script>
-</body>
-</html>
+const SUPABASE_URL = "https://wiiymmssipwehboipvkn.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_JhXZSnv2fissDFRdKuIijA_rB5y9p4s";
+const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+let currentUser=null, isAdmin=false, tasksCache=[];
+const el=id=>document.getElementById(id), money=n=>"৳"+Number(n||0).toLocaleString("bn-BD",{maximumFractionDigits:2});
+function status(id,msg){el(id).textContent=msg}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showPanel(id){document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));el(id).classList.add("active");if(id==="admin")loadAdmin()}
+async function signUp(){const email=el("email").value.trim(),password=el("password").value,name=el("displayName").value.trim();if(!email||password.length<6)return status("authStatus","ইমেইল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।");const {data,error}=await client.auth.signUp({email,password,options:{data:{display_name:name}}});status("authStatus",error?error.message:"রেজিস্ট্রেশন হয়েছে। ইমেইল ভেরিফিকেশন চাইলে ইনবক্স দেখুন।");if(data.session)await refreshSession()}
+async function signIn(){const {data,error}=await client.auth.signInWithPassword({email:el("email").value.trim(),password:el("password").value});if(error)return status("authStatus",error.message);await refreshSession()}
+async function signOut(){await client.auth.signOut();currentUser=null;el("app").classList.add("hidden");el("auth").classList.remove("hidden")}
+async function refreshSession(){const {data}=await client.auth.getSession();currentUser=data.session?.user||null;if(!currentUser)return;el("auth").classList.add("hidden");el("app").classList.remove("hidden");el("welcome").textContent="স্বাগতম, "+(currentUser.user_metadata?.display_name||currentUser.email);const {data:adminRows,error}=await client.from("jp_admins").select("user_id").eq("user_id",currentUser.id).limit(1);isAdmin=!error&&!!adminRows?.length;el("roleLabel").textContent=isAdmin?"অ্যাডমিন":"সাধারণ ব্যবহারকারী";el("adminNav").classList.toggle("hidden",!isAdmin);await loadAll()}
+async function loadAll(){await Promise.all([loadTasks(),loadWallet(),loadSubmissions(),loadWithdrawals()])}
+async function loadTasks(){const {data,error}=await client.from("jp_tasks").select("id,task_name,task_description,status,reward_amount").eq("status","open").order("created_at",{ascending:false});if(error){el("taskList").textContent="কাজ লোড হয়নি: "+error.message;return}tasksCache=data||[];el("taskList").innerHTML=tasksCache.length?tasksCache.map(t=>`<div class="item"><b>${safe(t.task_name)}</b><p>${safe(t.task_description||"")}</p><span class="tag">পুরস্কার ${money(t.reward_amount)}</span></div>`).join(""):"এখনো কোনো কাজ প্রকাশ করা হয়নি।";el("submitTask").innerHTML=tasksCache.map(t=>`<option value="${t.id}">${safe(t.task_name)}</option>`).join("")}
+async function submitTask(){const task_id=el("submitTask").value,submission_text=el("proofText").value.trim();if(!task_id||!submission_text)return status("taskStatus","কাজ নির্বাচন করে বিবরণ/প্রমাণ লিখুন।");const {error}=await client.from("jp_task_submissions").insert({task_id,submission_text});status("taskStatus",error?error.message:"জমা হয়েছে। অ্যাডমিন যাচাই করবেন।");if(!error){el("proofText").value="";await loadSubmissions()}}
+async function loadSubmissions(){const {data,error}=await client.from("jp_task_submissions").select("id,submission_text,status,admin_note,created_at,jp_tasks(task_name)").order("created_at",{ascending:false});if(error){el("mySubmissions").textContent=error.message;return}el("mySubmissions").innerHTML=(data||[]).map(s=>`<div class="item"><b>${safe(s.jp_tasks?.task_name||"কাজ")}</b><p>${safe(s.submission_text)}</p><span class="tag">${safe(s.status)}</span>${s.admin_note?`<p>${safe(s.admin_note)}</p>`:""}</div>`).join("")||"এখনো জমা নেই।"}
+async function loadWallet(){const {data,error}=await client.from("jp_income").select("amount,source,payment_status,created_at").order("created_at",{ascending:false});if(error){el("incomeList").textContent=error.message;return}const approved=(data||[]).filter(x=>x.payment_status==="approved"||x.payment_status==="paid").reduce((a,x)=>a+Number(x.amount),0);el("totalIncome").textContent=money(approved);el("walletBalance").textContent=money(approved);el("incomeList").innerHTML=(data||[]).map(x=>`<div class="item">${money(x.amount)} · ${safe(x.source)} <span class="tag">${safe(x.payment_status||"pending")}</span></div>`).join("")||"আয়ের রেকর্ড নেই।"}
+async function requestWithdrawal(){const amount=Number(el("withdrawAmount").value),account_number=el("withdrawAccount").value.trim(),payment_method=el("withdrawMethod").value;if(amount<=0||!account_number)return status("withdrawStatus","সঠিক পরিমাণ ও অ্যাকাউন্ট নম্বর দিন।");const {error}=await client.rpc("jp_request_withdrawal",{p_amount:amount,p_method:payment_method,p_account:account_number});status("withdrawStatus",error?error.message:"আবেদন পাঠানো হয়েছে।");if(!error){el("withdrawAmount").value="";el("withdrawAccount").value="";await loadWithdrawals()}}
+async function loadWithdrawals(){const {data,error}=await client.from("jp_withdrawals").select("id,amount,payment_method,account_number,status,admin_note,created_at").order("created_at",{ascending:false});if(error){el("withdrawList").textContent=error.message;return}el("withdrawCount").textContent=(data||[]).length.toLocaleString("bn-BD");const html=(data||[]).map(w=>`<div class="item">${money(w.amount)} · ${safe(w.payment_method)} · ${safe(w.account_number)} <span class="tag">${safe(w.status)}</span>${w.admin_note?`<p>${safe(w.admin_note)}</p>`:""}</div>`).join("")||"আবেদন নেই।";el("withdrawList").innerHTML=html}
+function addChat(text,type){const d=document.createElement("div");d.className="msg "+type;d.textContent=text;el("chatbox").appendChild(d);el("chatbox").scrollTop=el("chatbox").scrollHeight}
+async function sendMessage(){const message=el("chatInput").value.trim();if(!message)return;el("chatInput").value="";addChat(message,"me");el("sendBtn").disabled=true;try{const {data,error}=await client.functions.invoke("rapid-endpoint",{body:{message}});if(error)throw error;addChat(data.reply||"উত্তর পাওয়া যায়নি।","ai")}catch(e){addChat("AI সার্ভার এখনো প্রস্তুত নয় অথবা সংযোগে সমস্যা হয়েছে।","ai");status("chatStatus",e.message||"AI সংযোগ ব্যর্থ")}finally{el("sendBtn").disabled=false}}
+async function loadAdmin(){if(!isAdmin)return;const {data:subs,error}=await client.from("jp_admin_review_queue").select("*").order("created_at",{ascending:false});el("adminSubmissions").innerHTML=error?error.message:(subs||[]).map(s=>`<div class="item"><b>${safe(s.task_name)}</b><p>${safe(s.submission_text)}</p><p class="small">User: ${safe(s.user_id)}</p><button onclick="reviewSubmission('${s.id}',true)">অনুমোদন</button> <button class="danger" onclick="reviewSubmission('${s.id}',false)">বাতিল</button></div>`).join("")||"নতুন জমা নেই।";const {data:ws,error:we}=await client.from("jp_admin_withdrawal_queue").select("*").order("created_at",{ascending:false});el("adminWithdrawals").innerHTML=we?we.message:(ws||[]).map(w=>`<div class="item">${money(w.amount)} · ${safe(w.payment_method)} · ${safe(w.account_number)}<p class="small">User: ${safe(w.user_id)}</p><button onclick="reviewWithdrawal('${w.id}','paid')">পেমেন্ট সম্পন্ন</button> <button class="alt" onclick="reviewWithdrawal('${w.id}','rejected')">বাতিল</button></div>`).join("")||"আবেদন নেই।"}
+async function reviewSubmission(id,approve){const note=prompt("অ্যাডমিন নোট (ঐচ্ছিক):")||"";const {error}=await client.rpc("jp_review_submission",{p_submission_id:id,p_approve:approve,p_note:note});alert(error?error.message:"পর্যালোচনা সংরক্ষিত হয়েছে।");await loadAdmin();await loadWallet()}
+async function reviewWithdrawal(id,result){const note=prompt("লেনদেন আইডি বা নোট লিখুন:")||"";const {error}=await client.rpc("jp_review_withdrawal",{p_withdrawal_id:id,p_result:result,p_note:note});alert(error?error.message:"স্ট্যাটাস আপডেট হয়েছে।");await loadAdmin();await loadWithdrawals()}
+async function createTask(){const name=el("newTaskName").value.trim(),description=el("newTaskDescription").value.trim(),reward=Number(el("newTaskReward").value||0);if(!name)return status("adminTaskStatus","কাজের নাম দিন।");const {error}=await client.rpc("jp_admin_create_task",{p_name:name,p_description:description,p_reward:reward});status("adminTaskStatus",error?error.message:"কাজ প্রকাশ হয়েছে।");if(!error){el("newTaskName").value="";el("newTaskDescription").value="";el("newTaskReward").value="";await loadTasks()}}
+async function init(){if(SUPABASE_PUBLISHABLE_KEY.startsWith("PASTE_")){el("connection").textContent="প্রথমে HTML-এ Publishable Key বসাতে হবে।";return}try{const {error}=await client.from("jp_profiles").select("id").limit(1);el("connection").textContent=error?"Supabase সংযোগ পরীক্ষা: "+error.message:"Supabase সংযুক্ত";const {data}=await client.auth.getSession();if(data.session)await refreshSession();client.auth.onAuthStateChange((_e)=>setTimeout(refreshSession,0))}catch(e){el("connection").textContent=e.message}}
+init();
+</script></body></html>
